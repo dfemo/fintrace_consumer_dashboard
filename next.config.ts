@@ -1,7 +1,11 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next'
+
+const apiUrl = process.env.FINTRACE_API_URL ?? 'http://localhost:5280'
 
 const nextConfig: NextConfig = {
-  /* config options here */
-};
+  async rewrites() {
+    return [{ source: '/api/:path*', destination: `${apiUrl}/api/:path*` }]
+  },
+}
 
-export default nextConfig;
+export default nextConfig
